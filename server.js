@@ -1,9 +1,12 @@
 const admin = require('firebase-admin');
 const cron = require('node-cron');
+const express = require('express'); // 👈 NAYA ADD KIYA
+
+const app = express(); // 👈 NAYA ADD KIYA
 
 // 1. Apni Firebase Admin Key import karo
-// (Dhyan rakhna ki file ka naam exact yahi ho aur same folder mein ho)
 const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+
 // 2. Firebase Admin Initialize karo
 admin.initializeApp({
     credential: admin.credential.cert(serviceAccount)
@@ -11,8 +14,18 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
-console.log("🚀 Soumyajit's Backend Server is UP and Running!");
-console.log("⏳ Waiting for cron jobs to check classes...");
+// 👈 NAYA ADD KIYA: Ek simple route taaki Render ko lage website chal rahi hai
+app.get('/', (req, res) => {
+    res.send("Soumyajit's Backend Server is UP and Running! 🚀");
+});
+
+// 👈 NAYA ADD KIYA: Port par listen karwana zaroori hai Render ke liye
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`🌍 Web server is listening on port ${PORT}`);
+    console.log("🚀 Soumyajit's Backend Server is UP and Running!");
+    console.log("⏳ Waiting for cron jobs to check classes...");
+});
 
 // 3. Har 1 minute baad chalne wala Cron Job ('* * * * *')
 cron.schedule('* * * * *', async () => {
@@ -20,9 +33,9 @@ cron.schedule('* * * * *', async () => {
         // Current Time nikalna (IST - Indian Standard Time)
         const now = new Date();
         const currentOptions = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false };
-        const currentTime = new Intl.DateTimeFormat('en-US', currentOptions).format(now); // format: "14:30"
+        const currentTime = new Intl.DateTimeFormat('en-US', currentOptions).format(now); 
         
-        // Aaj ka din nikalna (e.g., "Monday")
+        // Aaj ka din nikalna
         const dayOptions = { timeZone: 'Asia/Kolkata', weekday: 'long' };
         const todayName = new Intl.DateTimeFormat('en-US', dayOptions).format(now);
 
@@ -42,9 +55,6 @@ cron.schedule('* * * * *', async () => {
             const fcmToken = userData.fcmToken;
             const uid = userDoc.id;
 
-            // ⚠️ IMPORTANT: Yahan tumhe apne database ke hisaab se subjects fetch karne hain
-            // Main assume kar raha hoon ki tumhari 'subjects' collection users ke andar hi hai ya alag hai
-            // Niche wali line ko apne Firestore structure ke hisaab se adjust kar lena:
             const subjectsSnapshot = await db.collection('subjects').where('uid', '==', uid).get(); 
 
             subjectsSnapshot.forEach((subDoc) => {
@@ -54,7 +64,7 @@ cron.schedule('* * * * *', async () => {
                     subject.slots.forEach(async (slot) => {
                         if (slot.day === todayName) {
                             
-                            // Class start hone ka time (e.g. "09:30")
+                            // Class start hone ka time
                             const [startH, startM] = slot.startTime.split(':').map(Number);
                             
                             // 10 Minute pehle ka time calculate karna
