@@ -55,7 +55,7 @@ cron.schedule('* * * * *', async () => {
             const fcmToken = userData.fcmToken;
             const uid = userDoc.id;
 
-            const subjectsSnapshot = await db.collection('subjects').where('uid', '==', uid).get(); 
+            const subjectsSnapshot = await db.collection('users').doc(uid).collection('subjects').get();
 
             subjectsSnapshot.forEach((subDoc) => {
                 const subject = subDoc.data();
