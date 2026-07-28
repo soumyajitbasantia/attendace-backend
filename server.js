@@ -3,8 +3,7 @@ const cron = require('node-cron');
 
 // 1. Apni Firebase Admin Key import karo
 // (Dhyan rakhna ki file ka naam exact yahi ho aur same folder mein ho)
-const serviceAccount = require('./firebase-key.json');
-
+const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 // 2. Firebase Admin Initialize karo
 admin.initializeApp({
     credential: admin.credential.cert(serviceAccount)
