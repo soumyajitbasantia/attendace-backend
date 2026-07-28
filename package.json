@@ -1,0 +1,17 @@
+{
+  "name": "attendace-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "firebase-admin": "^11.11.1",
+    "node-cron": "^4.6.0"
+  },
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
