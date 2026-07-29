@@ -25,60 +25,6 @@ app.get('/', (req, res) => {
 // 🧪 SUPER TESTING ROUTE: Browser se Notification Test Kar!
 // ==========================================================
 app.get('/test-push', async (req, res) => {
-    const { type } = req.query;
-    let title = "";
-    let body = "";
-
-    switch (type) {
-        case "holiday":
-            title = "🏖️ No College Tomorrow!";
-            body = "Tomorrow is a holiday (Annual Fest). No need to wake up early!";
-            break;
-        case "freeday":
-            title = "🏖️ Free Day Tomorrow (Sunday)!";
-            body = "No classes scheduled in your timetable for tomorrow. Relax!";
-            break;
-        case "class15":
-            title = "⏳ 15 Mins to Class!";
-            body = "SE LAB starts in 15 mins at [Room: ORACLE LAB]. Get ready!";
-            break;
-        case "class10":
-            title = "⚠️ 10 Mins Remaining!";
-            body = "Head towards [Room: CS-205] for DMDW. Don't be late!";
-            break;
-        case "class5":
-            title = "🚨 FINAL CALL: 5 Mins Left!";
-            body = "OS LAB is starting in 5 mins! Hurry up to [Room: MECH-DC]!";
-            break;
-        case "night":
-            title = "📋 Attendance Still Pending!";
-            body = "You have 2 unmarked classes for today! Tap to update before midnight.";
-            break;
-        case "midnight":
-            title = "⚠️ MISSING RECORD: [2026-07-28]";
-            body = "You forgot to mark attendance for DMDW yesterday. Update it now!";
-            break;
-        default:
-            return res.send("❌ Invalid Type! Valid types: holiday, freeday, class15, class10, class5, night, midnight");
-    }
-
-    try {
-        const usersSnap = await db.collection('users').where('fcmToken', '!=', null).get();
-        if (usersSnap.empty) {
-            return res.send("❌ Koi user fcmToken ke sath database me nahi mila!");
-        }
-
-        let sentCount = 0;
-        for (const userDoc of usersSnap.docs) {
-            const fcmToken = userDoc.data().fcmToken;
-            await sendPush(fcmToken, title, body, "/");
-            sentCount++;
-        }
-
-        res.send(`✅ Test notification [type="${type}"] successfully sent to ${sentCount} device(s)! Phone check kar bhai!`);
-    } catch (err) {
-        res.send(`❌ Error: ${err.message}`);
-    }
 });
 
 const PORT = process.env.PORT || 3000;
