@@ -1,5 +1,5 @@
 /* ==========================================================
-   Soumyajit PWA - Complete Automated Backend Server
+   Soumyajit PWA - Complete Automated Backend Server (IST Fixed)
    ========================================================== */
 const admin = require('firebase-admin');
 const cron = require('node-cron');
@@ -19,12 +19,6 @@ const messaging = admin.messaging();
 // Simple Express route for Render Ping
 app.get('/', (req, res) => {
     res.send("Soumyajit's PWA Notification Server is UP and Running! 🚀");
-});
-
-// ==========================================================
-// 🧪 SUPER TESTING ROUTE: Browser se Notification Test Kar!
-// ==========================================================
-app.get('/test-push', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
@@ -114,6 +108,9 @@ cron.schedule('0 21 * * *', async () => {
     } catch (err) {
         console.error("Holiday Cron Error:", err);
     }
+}, {
+    scheduled: true,
+    timezone: "Asia/Kolkata"
 });
 
 // ==========================================================
@@ -158,6 +155,9 @@ cron.schedule('* * * * *', async () => {
     } catch (err) {
         console.error("Countdown Cron Error:", err);
     }
+}, {
+    scheduled: true,
+    timezone: "Asia/Kolkata"
 });
 
 // ==========================================================
@@ -198,6 +198,9 @@ cron.schedule('0,30 20-23 * * *', async () => {
     } catch (err) {
         console.error("Night Nagging Cron Error:", err);
     }
+}, {
+    scheduled: true,
+    timezone: "Asia/Kolkata"
 });
 
 // ==========================================================
@@ -243,4 +246,7 @@ cron.schedule('0 9 * * *', async () => {
     } catch (err) {
         console.error("Post-Midnight Cron Error:", err);
     }
+}, {
+    scheduled: true,
+    timezone: "Asia/Kolkata"
 });
